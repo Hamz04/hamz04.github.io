@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamz | Web3 Developer & Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg-primary:#0a0a0f;
+  --bg-secondary:#12121a;
+  --bg-card:rgba(255,255,255,0.03);
+  --border-card:rgba(255,255,255,0.06);
+  --text-primary:#f0f0f5;
+  --text-secondary:#8888a0;
+  --accent-blue:#4f7df7;
+  --accent-purple:#8b5cf6;
+  --accent-cyan:#06d6a0;
+  --glow-blue:rgba(79,125,247,0.15);
+  --glow-purple:rgba(139,92,246,0.15);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ---- NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(10,10,15,0.7);border-bottom:1px solid rgba(255,255,255,0.04);transition:all .3s}
+nav .logo{font-weight:800;font-size:1.3rem;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav .nav-links{display:flex;gap:2rem;font-size:.9rem;font-weight:500}
+nav .nav-links a{color:var(--text-secondary);transition:color .3s}
+nav .nav-links a:hover{color:var(--text-primary)}
+nav .gh-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.2rem;border-radius:8px;border:1px solid rgba(255,255,255,0.1);font-size:.85rem;font-weight:500;transition:all .3s}
+nav .gh-btn:hover{border-color:var(--accent-blue);box-shadow:0 0 20px var(--glow-blue)}
+
+/* ---- HERO ---- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(79,125,247,0.08),transparent 70%),radial-gradient(ellipse 60% 50% at 30% 60%,rgba(139,92,246,0.06),transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,black,transparent);-webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 50%,black,transparent);pointer-events:none}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.hero-orb.orb1{width:400px;height:400px;background:var(--accent-blue);top:10%;left:15%;animation-delay:0s}
+.hero-orb.orb2{width:350px;height:350px;background:var(--accent-purple);bottom:15%;right:10%;animation-delay:-4s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hero h1{font-size:clamp(3rem,8vw,6rem);font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,var(--accent-blue) 50%,var(--accent-purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:gradShift 6s ease-in-out infinite}
+@keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero .subtitle{font-size:clamp(1rem,2.5vw,1.4rem);font-weight:500;color:var(--text-secondary);margin-bottom:.75rem}
+.hero .tagline{font-size:clamp(.85rem,1.5vw,1rem);color:var(--text-secondary);opacity:.7;max-width:500px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{padding:.75rem 2rem;border-radius:12px;font-weight:600;font-size:.95rem;background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 25px rgba(79,125,247,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 35px rgba(79,125,247,0.45)}
+.btn-outline{padding:.75rem 2rem;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid rgba(255,255,255,0.15);background:transparent;color:var(--text-primary);cursor:pointer;transition:all .3s}
+.btn-outline:hover{border-color:var(--accent-purple);box-shadow:0 0 25px var(--glow-purple);transform:translateY(-2px)}
+
+/* ---- SECTION COMMON ---- */
+section{padding:6rem 2rem}
+.section-title{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;text-align:center;margin-bottom:.5rem}
+.section-sub{text-align:center;color:var(--text-secondary);margin-bottom:3.5rem;font-size:.95rem}
+
+/* ---- PROJECT GRID ---- */
+.projects-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:1.5rem}
+.project-card{position:relative;background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:1.8rem;transition:all .4s;overflow:hidden}
+.project-card::before{content:'';position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(135deg,transparent 40%,rgba(79,125,247,0.2),rgba(139,92,246,0.2),transparent 60%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.project-card:hover::before{opacity:1}
+.project-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.05);box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.card-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+.card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:linear-gradient(135deg,rgba(79,125,247,0.15),rgba(139,92,246,0.15));border:1px solid rgba(255,255,255,0.06)}
+.card-title{font-size:1.15rem;font-weight:700}
+.card-desc{color:var(--text-secondary);font-size:.88rem;line-height:1.7;margin-bottom:1.2rem}
+.card-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.tag{padding:.25rem .7rem;border-radius:20px;font-size:.72rem;font-weight:600;background:rgba(79,125,247,0.1);color:var(--accent-blue);border:1px solid rgba(79,125,247,0.15)}
+.tag.sol{background:rgba(139,92,246,0.1);color:var(--accent-purple);border-color:rgba(139,92,246,0.15)}
+.tag.go{background:rgba(6,214,160,0.1);color:var(--accent-cyan);border-color:rgba(6,214,160,0.15)}
+.card-links{display:flex;gap:.75rem}
+.card-link{font-size:.82rem;font-weight:600;color:var(--text-secondary);display:inline-flex;align-items:center;gap:.35rem;transition:color .3s}
+.card-link:hover{color:var(--accent-blue)}
+.card-link svg{width:14px;height:14px}
+.live-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:20px;font-size:.7rem;font-weight:600;background:rgba(6,214,160,0.1);color:var(--accent-cyan);border:1px solid rgba(6,214,160,0.2)}
+.live-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent-cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ---- TECH STACK ---- */
+.stack-grid{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem}
+.stack-item{display:flex;align-items:center;gap:.6rem;padding:.7rem 1.3rem;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-card);font-size:.88rem;font-weight:500;transition:all .3s;cursor:default}
+.stack-item:hover{border-color:rgba(79,125,247,0.3);box-shadow:0 0 20px var(--glow-blue);transform:translateY(-2px)}
+.stack-icon{font-size:1.1rem}
+
+/* ---- FOOTER ---- */
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid rgba(255,255,255,0.04);color:var(--text-secondary);font-size:.85rem}
+footer a{color:var(--accent-blue);transition:color .3s}
+footer a:hover{color:var(--accent-purple)}
+
+/* ---- SCROLL ANIMATION ---- */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+.reveal-delay-5{transition-delay:.5s}
+
+/* ---- MOBILE ---- */
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .projects-grid{grid-template-columns:1fr}
+  section{padding:4rem 1.2rem}
+  .hero{padding:5rem 1.2rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">HAMZ</div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#stack">Tech Stack</a>
+  </div>
+  <a href="https://github.com/Hamz04" target="_blank" class="gh-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    GitHub
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <h1>Hamz</h1>
+  <p class="subtitle">Web3 Developer & Systems Engineer</p>
+  <p class="tagline">Building the infrastructure layer of decentralized finance</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View Projects</a>
+    <a href="https://github.com/Hamz04" target="_blank" class="btn-outline">GitHub Profile</a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title reveal">Featured Projects</h2>
+  <p class="section-sub reveal">Production-grade Web3 infrastructure and DeFi tooling</p>
+  <div class="projects-grid">
+
+    <!-- ArcSwap DEX -->
+    <div class="project-card reveal reveal-delay-1">
+      <div class="card-header">
+        <div class="card-icon">&#x21C4;</div>
+        <div class="card-title">ArcSwap DEX</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">Full-stack decentralized exchange with automated market maker, liquidity pools, and swap router. Real-time price quotes, slippage control, and MetaMask integration.</p>
+      <div class="card-tags">
+        <span class="tag sol">Solidity</span>
+        <span class="tag">React</span>
+        <span class="tag">Viem</span>
+        <span class="tag sol">AMM</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/arc-swap" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/arc-swap/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+    <!-- MEV Arb Bot -->
+    <div class="project-card reveal reveal-delay-2">
+      <div class="card-header">
+        <div class="card-icon">&#x26A1;</div>
+        <div class="card-title">MEV Arbitrage Bot</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">MEV arbitrage engine with flash loan integration, cross-DEX price detection, and sandwich attack protection. Scans Uniswap, Sushiswap, and Curve for profitable opportunities.</p>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Web3.py</span>
+        <span class="tag sol">Flash Loans</span>
+        <span class="tag sol">DeFi</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/mev-arb-bot" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/mev-arb-bot/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Memecoin Intel -->
+    <div class="project-card reveal reveal-delay-3">
+      <div class="card-header">
+        <div class="card-icon">&#x1F4CA;</div>
+        <div class="card-title">Memecoin Intel</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">Insider intelligence platform for memecoin analysis. Tracks whale wallets, social sentiment scoring, on-chain analytics, and early launch detection across multiple chains.</p>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">On-Chain Analytics</span>
+        <span class="tag">NLP</span>
+        <span class="tag sol">DeFi</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/memecoin-intel" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/memecoin-intel/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Edge CDN -->
+    <div class="project-card reveal reveal-delay-4">
+      <div class="card-header">
+        <div class="card-icon">&#x1F310;</div>
+        <div class="card-title">Edge CDN</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">High-performance content delivery network built in Go. Consistent hashing for load distribution, LRU + Redis caching, circuit breakers, geo-routing, and Prometheus metrics.</p>
+      <div class="card-tags">
+        <span class="tag go">Go</span>
+        <span class="tag go">Redis</span>
+        <span class="tag go">Prometheus</span>
+        <span class="tag">Distributed Systems</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/edge-cdn" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/edge-cdn/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Bloomberg Terminal -->
+    <div class="project-card reveal reveal-delay-5">
+      <div class="card-header">
+        <div class="card-icon">&#x1F4C8;</div>
+        <div class="card-title">Bloomberg Terminal</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">Bloomberg-style financial intelligence terminal. Real-time market data feeds, portfolio tracking, technical analysis indicators, and multi-asset watchlists with Streamlit.</p>
+      <div class="card-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Financial Data</span>
+        <span class="tag">APIs</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/bloomberg-terminal" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/bloomberg-terminal/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+    <!-- Flux Protocol -->
+    <div class="project-card reveal reveal-delay-5">
+      <div class="card-header">
+        <div class="card-icon">&#x1F4DC;</div>
+        <div class="card-title">Flux Protocol</div>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <p class="card-desc">ERC-20 token factory with CREATE2 deterministic deployment and comprehensive fuzz testing with Foundry. The smart contract backbone powering ArcSwap DEX.</p>
+      <div class="card-tags">
+        <span class="tag sol">Solidity</span>
+        <span class="tag sol">Foundry</span>
+        <span class="tag sol">CREATE2</span>
+        <span class="tag sol">Fuzz Testing</span>
+      </div>
+      <div class="card-links">
+        <a href="https://github.com/Hamz04/dex-project" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code</a>
+        <a href="https://hamz04.github.io/dex-project/" target="_blank" class="card-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> Live Demo</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <h2 class="section-title reveal">Tech Stack</h2>
+  <p class="section-sub reveal">Technologies I build with</p>
+  <div class="stack-grid">
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F48E;</span> Solidity</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F439;</span> Go</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F40D;</span> Python</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x269B;</span> React</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F525;</span> Foundry</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F534;</span> Redis</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F578;</span> Web3.py</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F517;</span> Viem</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F433;</span> Docker</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F418;</span> PostgreSQL</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F4CA;</span> Prometheus</div>
+    <div class="stack-item reveal"><span class="stack-icon">&#x1F680;</span> FastAPI</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 Hamz &middot; <a href="https://github.com/Hamz04" target="_blank">github.com/Hamz04</a></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
